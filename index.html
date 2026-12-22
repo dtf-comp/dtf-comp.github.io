@@ -301,18 +301,18 @@ body{color:var(--paper);background:url(data:image/png;base64,iVBORw0KGgoAAAANSUh
 .kicker{color:var(--paper);display:block;margin-bottom:9px}
 h1{color:var(--paper);letter-spacing:0}
 h1 .mark{position:relative;background:none;color:inherit;padding:2px 0 0}
-.hot{background:var(--heat);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-mask:var(--gasto) 0 0/200px;mask:var(--gasto) 0 0/200px;display:inline-block;padding-top:.2em;margin-top:-.2em}
+.hot{background:var(--heat);-webkit-background-clip:text;background-clip:text;color:transparent;display:inline-block;padding-top:.2em;margin-top:-.2em}
 .tagline{color:var(--paper)}
 /* card: contorno aceso para não sumir no preto */
 .feature{border:1.5px solid transparent;background:linear-gradient(var(--panel),var(--panel)) padding-box,linear-gradient(120deg,#7A2BE0,#E2247A 40%,#FF7A1A 70%,#FFBE54) border-box;
   box-shadow:0 0 34px -8px rgba(226,36,122,.55)}
 .feature h2,.feature .feature-desc{color:var(--paper)}
-.feature h2{-webkit-mask:var(--gasto) 0 0/200px;mask:var(--gasto) 0 0/200px}
+.feature h2{}
 .feature h2 span{display:inline-block;padding-top:.2em;margin-top:-.2em;background:var(--heat);-webkit-background-clip:text;background-clip:text;color:transparent}
 .feature h2::after{background:var(--paper)}
 /* seções */
 .feature h2{padding-top:.2em;margin-top:-.2em}
-section.block h2{padding-top:.2em;margin-top:-.2em;color:var(--paper);font-size:min(30px,9.6cqi);white-space:nowrap;-webkit-mask:var(--gasto) 40px 0/200px;mask:var(--gasto) 40px 0/200px}
+section.block h2{padding-top:.2em;margin-top:-.2em;color:var(--paper);font-size:min(30px,9.6cqi);white-space:nowrap;}
 section.block h2 em{font-style:normal;color:inherit}
 #t-roupas::after{width:calc(100% - 5px)}
 section.block p{color:var(--paper)}
@@ -399,6 +399,8 @@ section.feature h2::after,section.block h2::after,section.block.alt h2::after{ba
 /* frase dos quatro botões sempre do mesmo tamanho */
 .btn .lbl .ph,.btn.cam .ph{font-size:min(13.9px,calc((100vw - 156px)*.063))}
 @media (min-width:401px){.btn .lbl .ph,.btn.cam .ph{font-size:min(13.9px,calc((100vw - 196px)*.063))}}
+/* cabeçalho da tabela em maiúsculas */
+.precos thead th{text-transform:uppercase}
 /* ===== Hierarquia: só a marca com degradê; os três setores com o mesmo título ===== */
 h1{font-size:clamp(27px,8.7vw,41px)}
 section.feature h2,section.block h2,section.oc.block h2{font-size:min(30px,7.69vw)}
