@@ -361,8 +361,8 @@ footer,.social,footer small.cookies{color:var(--paper)}
 section.block p.desc-sec{margin-bottom:3px}
 section.block p.info{margin:15px 0 0}
 section.block p.desc-sec{margin-bottom:14px}
-.escolha{font-size:min(13px,3.6cqi);font-weight:700;line-height:1.3;margin-bottom:16px;white-space:nowrap}
-.tagline{font-weight:600}
+.escolha{text-transform:uppercase;font-size:min(13px,3.6cqi);font-weight:700;line-height:1.3;margin-bottom:16px;white-space:nowrap}
+.tagline{font-weight:400;white-space:nowrap}
 /* rodapé: Instagram e envio lado a lado */
 .contato{display:flex;align-items:center;justify-content:center;gap:min(24px,5.6vw)}
 .contato .social,.envio{font-size:min(12.5px,3.2vw);font-weight:600;white-space:nowrap}
@@ -685,11 +685,10 @@ section.feature h2 span{background:none;color:var(--paper)}
     var last=hn[hn.length-1], oIdx=last.nodeValue.lastIndexOf('O');
     var dX=centerOf(dNode,dIdx), oX=centerOf(last,oIdx), target=oX-dX;
     var tn=textNodes(tg)[0], s=tn.nodeValue, fIdx=s.indexOf('F'), sIdx=s.lastIndexOf('S');
-    tg.style.fontSize='10px'; tg.style.letterSpacing='0px'; tg.style.transform='none';
-    var n10=centerOf(tn,sIdx)-centerOf(tn,fIdx); tg.style.fontSize=(10*target/(n10*1.045)).toFixed(2)+'px';   /* maior letra que cabe de D a O */
-    var d0=centerOf(tn,sIdx)-centerOf(tn,fIdx), gaps=sIdx-fIdx;
-    tg.style.letterSpacing=((target-d0)/gaps).toFixed(3)+'px';
-    var dx=dX-centerOf(tn,fIdx); tg.style.transform='translateX('+dx.toFixed(2)+'px)';
+    var fs=Math.min(innerWidth*.02068,9.68); tg.style.fontSize=fs.toFixed(2)+'px'; tg.style.transform='none';   /* tamanho e espaço da versão de fundo claro */
+    
+    tg.style.letterSpacing=(fs*.2915).toFixed(3)+'px';
+    var dx=(dX+oX-centerOf(tn,fIdx)-centerOf(tn,sIdx))/2; tg.style.transform='translateX('+dx.toFixed(2)+'px)';
   }
   var t; function later(){clearTimeout(t);t=setTimeout(align,60);}
   align(); addEventListener('resize',later); addEventListener('load',later);
