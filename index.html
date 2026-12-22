@@ -388,6 +388,14 @@ section.oc.block h2{width:fit-content;margin:0 auto -.25em;text-align:center;pad
 .cam{justify-content:center;gap:8px;min-height:56px;padding:0 12px;border-radius:14px}
 .cam .ph{font-size:min(14px,calc((100cqi - 94px)/14.1));font-weight:700!important;line-height:1.2}
 .cam .wa{display:block;width:18px;height:18px}
+/* caixa das camisas com a mesma largura do card do DTF */
+.oc .precos-wrap{padding:0;margin-left:-2px;margin-right:-4px}
+.acao{padding:14px 18px 18px 14px}
+/* sublinhado dos três setores na mesma cor */
+section.feature h2::after,section.block h2::after,section.block.alt h2::after{background:var(--orange)}
+/* frase dos quatro botões sempre do mesmo tamanho */
+.btn .lbl .ph,.btn.cam .ph{font-size:min(13.9px,calc((100vw - 156px)*.063))}
+@media (min-width:401px){.btn .lbl .ph,.btn.cam .ph{font-size:min(13.9px,calc((100vw - 196px)*.063))}}
 /* ===== Hierarquia: só a marca com degradê; os três setores com o mesmo título ===== */
 h1{font-size:clamp(27px,8.7vw,41px)}
 section.feature h2,section.block h2,section.oc.block h2{font-size:min(30px,7.69vw)}
