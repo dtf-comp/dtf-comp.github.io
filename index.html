@@ -348,29 +348,23 @@ footer,.social,footer small.cookies{color:var(--paper)}
 .feature h2 span{background:linear-gradient(180deg,#FFCB74 27%,#FFB648 38%,#FF7A1A 60%,#EE3A86 92%);-webkit-background-clip:text;background-clip:text}
 /* Brilhos (estrelas do topo) escondidos durante o Natal: apagar esta linha para voltarem */
 .star{display:none}
-.kicker{font-size:min(12.5px,3.2vw);letter-spacing:.09em;white-space:nowrap}
-.tagline{font-weight:600;margin-top:12px}
-.feature .feature-desc{font-size:min(16px,4.45cqi);margin-bottom:12px}
-section.block p{font-size:min(16px,3.82cqi);margin-bottom:10px}
-.btn .ph{font-size:min(16px,6.4cqi)}
-.precos-box p.precos-desc{font-size:min(14.5px,calc((100cqi - 20px)/24.9))}
-.precos{font-size:min(15.5px,calc((100cqi - 50px)/19.6))}
-.social{font-size:15px}footer small{font-size:13px}footer small.cookies{font-size:min(12px,3.45vw)}
 /* Aviso de varejo: cabeçalho da coluna de preços */
 .precos thead th{background:#241A38;color:var(--lilac);font-family:var(--body);font-size:max(.86em,min(12px,3.6vw));font-weight:700;letter-spacing:0;text-transform:none;padding:6px 12px;white-space:nowrap}
 /* solto da coluna, para não alargar a tabela no celular */
 .precos thead th:last-child{position:relative}.precos thead span{position:absolute;right:12px;top:6px}
-.fatos{display:grid;gap:8px;margin:0 0 14px;text-align:center}
-.f2{grid-template-columns:.8fr 1.2fr}.f3{grid-template-columns:repeat(3,1fr);margin:0 16px 14px 18px}
-.fatos div{background:#1E1530;border:1px solid #4A3670;border-radius:10px;padding:7px 4px 8px;min-width:0}
-.fatos dt{font-size:min(12.5px,3.4cqi);font-weight:600;line-height:1.25;color:var(--paper);white-space:nowrap}
-.fatos dd{font-family:var(--display);text-transform:uppercase;letter-spacing:.02em;line-height:1.2;white-space:nowrap;color:var(--gold)}
-.f2 dt{font-size:min(13px,4.1cqi)}.f2 dd{font-size:min(20px,5.3cqi)}.f3 dd{font-size:min(18px,4.55cqi)}
-@media (max-width:400px){.f3{margin:0 10px 14px 12px;gap:6px}}
-.escolha{font-size:min(16px,4.45cqi);font-weight:800;line-height:1.3;margin-bottom:16px;white-space:nowrap}
-.prova{margin-top:14px;font-size:min(14.5px,4.5cqi);font-weight:600;line-height:1.3;white-space:nowrap}
-.prova b{color:var(--gold);font-weight:800}
-.prova i{display:inline-block;width:8px;height:8px;border-radius:50%;background:#3BE08F;margin-right:7px;vertical-align:.06em}
+/* informações discretas: uma linha por setor */
+.info{font-size:min(12px,3.35cqi)!important;font-weight:500;line-height:1.4;color:#CDBFDD!important;white-space:nowrap;text-align:center}
+.info b{font-weight:700;color:var(--gold)}
+.feature .feature-desc{margin-bottom:4px}
+.feature .info{margin:0 0 16px}
+section.block p.desc-sec{margin-bottom:3px}
+section.block p.info{margin:0 0 12px}
+.escolha{font-size:min(13px,3.6cqi);font-weight:700;line-height:1.3;margin-bottom:16px;white-space:nowrap}
+.prova{margin-top:14px;font-size:min(12px,3.35cqi);font-weight:500;line-height:1.3;white-space:nowrap;color:#CDBFDD}
+.prova b{color:var(--gold);font-weight:700}
+.prova i{display:inline-block;width:6px;height:6px;border-radius:50%;background:#3BE08F;margin-right:6px;vertical-align:.1em}
+.envio{display:flex;align-items:center;justify-content:center;gap:5px;margin:9px 0 0;font-size:11px;font-weight:600;line-height:1.3;color:var(--gold);white-space:nowrap}
+.envio svg{width:13px;height:13px;flex:0 0 auto}
 .feature{padding-bottom:18px}
 /* Brena, Mara e Pedro: mesma família espelhada fosca, do dourado ao magenta */
 :is(#pedro-faca-seu-orcamento-no-whatsapp,.feature .btn,.cam){color:#0A0810;background:
@@ -392,8 +386,13 @@ section.oc.block h2{width:fit-content;margin:0 auto -.25em;text-align:center;pad
 .oc .precos{border-radius:0;border-bottom:1px solid #3A2C55}
 .acao{padding:14px 16px 18px 12px}
 .cam{justify-content:center;gap:8px;min-height:56px;padding:0 12px;border-radius:14px}
-.cam .ph{font-size:min(18px,calc((100cqi - 94px)/14.1));font-weight:800!important;line-height:1.2}
-.cam .wa{display:block;width:20px;height:20px}
+.cam .ph{font-size:min(14px,calc((100cqi - 94px)/14.1));font-weight:700!important;line-height:1.2}
+.cam .wa{display:block;width:18px;height:18px}
+/* ===== Hierarquia: só a marca com degradê; os três setores com o mesmo título ===== */
+h1{font-size:clamp(27px,8.7vw,41px)}
+section.feature h2,section.block h2,section.oc.block h2{font-size:min(30px,7.69vw)}
+section.feature h2{width:fit-content;margin-left:auto;margin-right:auto}
+section.feature h2 span{background:none;color:var(--paper)}
 </style>
 </head>
 <body>
@@ -413,13 +412,14 @@ section.oc.block h2{width:fit-content;margin:0 auto -.25em;text-align:center;pad
     <span class="kicker">WHITE LABEL · CONFECÇÃO · DTF TÊXTIL</span>
     <h1>DTF <span class="mark"><span class="hot">PERSONALIZAÇÃO</span></span></h1>
     <p class="tagline">FABRICAMOS ROUPAS E ESTAMPAMOS SUAS IDEIAS</p>
+    <p class="envio"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.800 7-13a7 7 0 0 0-7-7Zm0 9.600A2.600 2.600 0 1 1 12 6.400a2.600 2.600 0 0 1 0 5.200Z"/></svg>Enviamos para todo o Brasil</p>
   </header>
 
   <!-- DESTAQUE -->
   <section class="feature" aria-labelledby="t-dtf">
     <h2 id="t-dtf">IMPRESSÃO <span>DTF TÊXTIL</span></h2>
     <p class="feature-desc">Sua arte pronta para aplicar em qualquer tecido</p>
-    <dl class="fatos f2"><div><dt>Metro a partir de</dt><dd>R$49,90</dd></div><div><dt>Quanto mais metros</dt><dd>Desconto progressivo</dd></div></dl>
+    <p class="info">Metro a partir de <b>R$49,90</b> · Desconto progressivo</p>
     <p class="escolha">Escolha quem vai te atender</p>
     <div class="btns">
       <a class="btn btn-neon" id="brena-faca-seu-orcamento-no-whatsapp"
@@ -440,8 +440,8 @@ section.oc.block h2{width:fit-content;margin:0 auto -.25em;text-align:center;pad
 
   <section class="block" aria-labelledby="t-roupas">
     <h2 id="t-roupas">DESENVOLVA SUA <em>COLEÇÃO</em></h2>
-    <p>Confecção completa para sua marca, com a nossa fábrica</p>
-    <dl class="fatos f3"><div><dt>Pedido mínimo</dt><dd>24 peças</dd></div><div><dt>Prazo de até</dt><dd>20 dias úteis</dd></div><div><dt>Enviamos para</dt><dd>Todo o Brasil</dd></div></dl>
+    <p class="desc-sec">Confecção completa para sua marca, com a nossa fábrica</p>
+    <p class="info">Mínimo de <b>24 peças</b> · Prazo de até <b>20 dias úteis</b></p>
     <div class="btns">
       <a class="btn btn-dark" id="pedro-faca-seu-orcamento-no-whatsapp"
          href="https://wa.me/5585997293439?text=Oi%2C%20Pedro%21%20Vim%20pelo%20link%20da%20bio%20e%20quero%20desenvolver%20a%20cole%C3%A7%C3%A3o%20da%20minha%20marca." target="_blank" rel="noopener">
@@ -551,7 +551,7 @@ section.oc.block h2{width:fit-content;margin:0 auto -.25em;text-align:center;pad
       [].forEach.call(rg.getClientRects(),function(r){out.push([r.left-c.left,r.top-c.top,r.right-c.left,r.bottom-c.top]);});return out;}
     var h2=card.querySelector('h2'), lav=h2.querySelector('span'), white=[], purple=lav?rectsOf(lav):[], desc=[];
     [].forEach.call(h2.childNodes,function(n){if(n.nodeType===3&&n.nodeValue.trim()) white=white.concat(rectsOf(n));});
-    [].forEach.call(card.querySelectorAll('.feature-desc,.escolha,.prova'),function(e){desc=desc.concat(rectsOf(e));});
+    [].forEach.call(card.querySelectorAll('.feature-desc,.info,.escolha,.prova'),function(e){desc=desc.concat(rectsOf(e));});
     /* perto do texto a fumaça se dissolve aos poucos até o limite (sem corte reto) */
     function fadeTo(list,x,y){var m=1e9;for(var i=0;i<list.length;i++){var b=list[i],qx=Math.max(b[0],Math.min(x,b[2])),qy=Math.max(b[1],Math.min(y,b[3]));m=Math.min(m,Math.hypot(x-qx,y-qy));}
       m=Math.max(0,Math.min(1,(m-8)/26)); return m*m*(3-2*m);}
@@ -671,8 +671,8 @@ section.oc.block h2{width:fit-content;margin:0 auto -.25em;text-align:center;pad
     var last=hn[hn.length-1], oIdx=last.nodeValue.lastIndexOf('O');
     var dX=centerOf(dNode,dIdx), oX=centerOf(last,oIdx), target=oX-dX;
     var tn=textNodes(tg)[0], s=tn.nodeValue, fIdx=s.indexOf('F'), sIdx=s.lastIndexOf('S');
-    tg.style.fontSize='10px'; tg.style.letterSpacing='0px'; tg.style.transform='none';
-    var n10=centerOf(tn,sIdx)-centerOf(tn,fIdx); tg.style.fontSize=(10*target/(n10*1.045)).toFixed(2)+'px';
+    tg.style.fontSize=(parseFloat(getComputedStyle(h1).fontSize)*.22).toFixed(2)+'px';
+    tg.style.letterSpacing='0px'; tg.style.transform='none';
     var d0=centerOf(tn,sIdx)-centerOf(tn,fIdx), gaps=sIdx-fIdx;
     tg.style.letterSpacing=((target-d0)/gaps).toFixed(3)+'px';
     var dx=dX-centerOf(tn,fIdx); tg.style.transform='translateX('+dx.toFixed(2)+'px)';
