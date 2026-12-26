@@ -448,7 +448,7 @@ background:linear-gradient(105deg,rgba(255,244,208,0) 32%,rgba(255,244,208,.6) 5
     <span class="kicker">WHITE LABEL · CONFECÇÃO · DTF TÊXTIL</span>
     <h1>DTF <span class="mark"><span class="hot">PERSONALIZAÇÃO</span></span></h1>
     <p class="tagline">FABRICAMOS ROUPAS E ESTAMPAMOS SUAS IDEIAS</p>
-<script>if(document.documentElement.classList.contains('anonovo'))document.querySelector('.tagline').textContent='UM FELIZ E PRÓSPERO 2027';</script>
+<script>if(document.documentElement.classList.contains('anonovo'))document.querySelector('.tagline').textContent='UM FELIZ E PRÓSPERO ANO NOVO';</script>
   </header>
 
   <!-- DESTAQUE -->
@@ -755,15 +755,31 @@ for(var j=0;j<2;j++)for(var i=0;i<2;i++){var X=a+i,Y=b+j;if(X<0||Y<0||X>=cols||Y
 var w=(i?gx:1-gx)*(j?gy:1-gy);w=v*w*Math.sqrt(w)*1.3;if(w<.03)continue;var n=Y*cols+X;if(!I[n])ativos.push(n);if(w>=I[n]*.6)M[n]=u;I[n]+=w}}
 function onda(v){v=v%2;if(v<0)v+=2;return Math.round((v>1?2-v:v)*47)}
 function novo(t){var b=null,m=-1;for(var i=0;i<24;i++){var px=W*(.1+.8*Math.random()),py=H*(.06+.8*Math.random()),Y=py+scrollY,
-s=Math.random();paineis.forEach(function(r){if(px>r[0]&&px<r[2]&&Y>r[1]-15&&Y<r[3]+15)s-=2});textos.forEach(function(r){if(px>r[0]-15&&px<r[2]+15&&Y>r[1]-22&&Y<r[3]+22)s-=1.2});F.forEach(function(o){if(Math.hypot(o.x-px,o.y-py)<190)s-=1.5});
+s=Math.random();paineis.forEach(function(r){if(px>r[0]&&px<r[2]&&Y>r[1]-15&&Y<r[3]+15)s-=2});textos.forEach(function(r){if(px>r[0]-15&&px<r[2]+15&&Y>r[1]-22&&Y<r[3]+22)s-=1.2});F.forEach(function(o){if(Math.hypot(o.x-px,o.y-py)<190)s-=o.m?4:1.5});
 if(s>m||!b){m=s;b=[px,py]}}
 var tipo=Math.floor(Math.random()*3),n=tipo==1?11:15,R=Math.min(190,Math.max(105,W*.36))*(.85+.35*Math.random())*.53,raios=[];
 for(i=0;i<n;i++)raios.push([i/n*TAU+Math.random()*.2,tipo==2?(i%2?1:.58):.82+.18*Math.random()]);
 return{x:b[0],y:b[1],t:t,R:R,raios:raios,u:Math.random()*2,tipo:tipo,sub:.75,dx:(Math.random()-.5)*50}}
+/* fogo que forma 2027: numeros em Anton passados para a grade de pontos */
+var mapa=null,mapaW=0,nf=0;
+function numeros(){var alt=W>800?20:12;if(mapa&&mapaW==alt)return mapa;var E=8,k=document.createElement('canvas'),y=k.getContext('2d',{willReadFrequently:true}),f=function(p){return p+'px Anton,Impact,sans-serif'};
+y.font=f(100);var fs=alt*E*100/y.measureText('2').actualBoundingBoxAscent;y.font=f(fs);var ps=[],larg=0;'2027'.split('').forEach(function(g){ps.push([g,larg]);larg+=Math.ceil(y.measureText(g).width/E)+1});larg--;
+k.width=larg*E;k.height=alt*E;y.font=f(fs);ps.forEach(function(p){y.fillText(p[0],p[1]*E,alt*E)});var D=y.getImageData(0,0,k.width,k.height).data,pts=[];
+for(var j=0;j<alt;j++)for(var i=0;i<larg;i++){var a=0;for(var v=0;v<E;v++)for(var u=0;u<E;u++)a+=D[((j*E+v)*k.width+i*E+u)*4+3];a/=255*E*E;if(a>.3)pts.push([i,j,a,Math.random()])}
+mapaW=alt;return mapa={pts:pts,w:larg,h:alt}}
+function palavra(t){var m=numeros(),w=m.w*G,h=m.h*G,b=null,best=1e9;
+for(var i=0;i<500;i++){var X=Math.round((10+Math.random()*Math.max(0,W-w-20))/G)*G,Y=Math.round((12+Math.random()*Math.max(0,H*.9-h))/G)*G,Z=Y+scrollY,s=Math.random()*150;
+function area(r,g){return Math.max(0,Math.min(X+w,r[2]+g)-Math.max(X,r[0]-g))*Math.max(0,Math.min(Z+h,r[3]+g)-Math.max(Z,r[1]-g))}
+textos.forEach(function(r){s+=area(r,5)*4});paineis.forEach(function(r){s+=area(r,2)*2});F.forEach(function(o){if(Math.abs(o.x-X-w/2)<w/2+60&&Math.abs(o.y-Y-h/2)<h/2+60)s+=1200});
+if(s<best){best=s;b=[X,Y]}}
+return{x:b[0]+w/2,y:b[1]+h/2,X:b[0],Y:b[1],t:t,m:m,u:.5+Math.random()*.35,sub:.75,vida:4.2,dx:(Math.random()-.5)*50}}
+function numero(o,e,t){o.m.pts.forEach(function(p,i){var z=Math.min(1,(1-Math.exp(-5.5*e))/(1-Math.exp(-5.5*.75)));
+var px=o.x+(o.X+p[0]*G-o.x)*z,py=o.y+(o.Y+p[1]*G-o.y)*z,v=p[2],q=e-2.9-p[3]*.5;if(q>0){py+=26*q*q;v*=Math.max(0,1-q/.8)}else if(e>.9)v*=.86+.14*Math.sin(t*7+p[3]*40);
+ponto(px,py,v*(z<1?1.1:.85),onda(o.u+p[0]/o.m.w*.5+e*.04))})}
 function fogo(o,t){var e=t-o.t,i,s;
 if(e<o.sub){for(s=0;s<16;s++){var p=(e-s*.014)/o.sub;if(p<0)break;var z=1-(1-p)*(1-p),y0=Math.min(H+10,o.y+300);
 ponto(o.x+o.dx*(1-z),y0+(o.y-y0)*z,2.2*(1-s/16),onda(o.u+.9+s*.03))}return}
-e-=o.sub;var vida=2.3,ap=e<1.1?1:Math.max(0,1-(e-1.1)/(vida-1.1)),passos=o.tipo==1?11:8;
+e-=o.sub;if(o.m){numero(o,e,t);return}var vida=2.3,ap=e<1.1?1:Math.max(0,1-(e-1.1)/(vida-1.1)),passos=o.tipo==1?11:8;
 if(e<.35)for(i=0;i<12;i++){var a0=i*2.4,r0=Math.sqrt(i)*5*(1-e/.35);ponto(o.x+Math.cos(a0)*r0,o.y+Math.sin(a0)*r0,2.2,onda(o.u+.8))}
 for(i=0;i<o.raios.length;i++){var A=o.raios[i],ca=Math.cos(A[0]),sa=Math.sin(A[0]);
 for(s=0;s<passos;s++){var q=e-s*.085;if(q<0)break;var r=o.R*A[1]*(1-Math.exp(-2.6*q)),v=ap*(1-s/passos)*2.6;
@@ -779,14 +795,14 @@ for(k=0;k<b.length;k+=3){x.moveTo(b[k]+b[k+2],b[k+1]);x.arc(b[k],b[k+1],b[k+2],0
 jan.forEach(function(j){j.x.clearRect(0,0,j.k.width,j.k.height);var r=j.k.getBoundingClientRect();if(r.bottom>0&&r.top<H)j.x.drawImage(c,-Math.round(r.left*d),-Math.round(r.top*d))})}
 function limpa(){x.clearRect(0,0,W,H)}
 var F=[],prox=0,med=0;
-function foto(){limpa();F=[];for(var i=0;i<3;i++)F.push(novo(-1.65));F.forEach(function(o){fogo(o,0)});pinta()}
+function foto(){limpa();F=[];F.push(palavra(-1.8));for(var i=0;i<2;i++)F.push(novo(-1.65));F.forEach(function(o){fogo(o,0)});pinta()}
 rs();addEventListener('resize',rs);addEventListener('load',function(){medir();if(parado)foto()});
 if(parado)return;
 var ult=0;
 requestAnimationFrame(function loop(ms){requestAnimationFrame(loop);if(ms-ult<21)return;ult=ms;var t=ms/1000;
 if(t>med){med=t+.25;medir()}
-F=F.filter(function(o){return t-o.t<o.sub+2.3});
-if(t>prox&&F.length<(W>800?7:4)){F.push(novo(t));prox=t+((W>800?.5:.8)+Math.random()*.4)/.85}
+F=F.filter(function(o){return t-o.t<o.sub+(o.vida||2.3)});
+if(t>prox&&F.length<(W>800?7:4)){F.push(nf++%4==1&&!F.some(function(o){return o.m})?palavra(t):novo(t));prox=t+((W>800?.5:.8)+Math.random()*.4)/.85}
 limpa();F.forEach(function(o){fogo(o,t)});pinta()});
 })();</script></body>
 </html>
