@@ -416,6 +416,20 @@ section.block h2#t-roupas{font-size:min(30px,7.5vw)}
 .feature + section.block{margin-top:47px}
 section.oc.block{margin-top:47px!important}
 </style>
+<script>/* Ano Novo: liga sozinho em 26/12/2026 00:00 (horario de Brasilia/Fortaleza). Para ver antes: ?ver=anonovo */
+if(Date.now()>=Date.UTC(2026,11,26,3)||/[?&]ver=anonovo/.test(location.search))document.documentElement.classList.add('anonovo');</script>
+<style>/* Ano Novo */
+#fx-fogos{display:none}
+.anonovo .gorro,.anonovo #fx-neve{display:none!important}
+.anonovo #fx-fogos{display:block;position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.anonovo .fogos-jan{position:absolute!important;margin:0!important;max-width:none;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.anonovo .precos-box{position:relative}
+.anonovo .precos-box>:not(.fogos-jan){position:relative;z-index:1}
+.anonovo .tagline{width:max-content;margin:14px auto 0!important;transform:none!important;left:0!important;text-indent:0!important;font-weight:900!important;font-size:min(3.55vw,16.6px)!important;letter-spacing:.2915em!important;padding-left:.2915em;color:#F9C74A;
+background:linear-gradient(105deg,rgba(255,244,208,0) 32%,rgba(255,244,208,.6) 50%,rgba(255,244,208,0) 68%) 130% 0/260% 100% no-repeat,linear-gradient(180deg,#FFE9A6 10%,#F9C74A 55%,#E9AC34 95%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:ouro27 10s ease-in-out infinite}
+@keyframes ouro27{0%,15%{background-position:130% 0,0 0}85%,100%{background-position:-30% 0,0 0}}
+@media (prefers-reduced-motion:reduce){.anonovo .tagline{animation:none}}
+</style>
 </head>
 <body>
 <!--
@@ -434,6 +448,7 @@ section.oc.block{margin-top:47px!important}
     <span class="kicker">WHITE LABEL · CONFECÇÃO · DTF TÊXTIL</span>
     <h1>DTF <span class="mark"><span class="hot">PERSONALIZAÇÃO</span></span></h1>
     <p class="tagline">FABRICAMOS ROUPAS E ESTAMPAMOS SUAS IDEIAS</p>
+<script>if(document.documentElement.classList.contains('anonovo'))document.querySelector('.tagline').textContent='UM FELIZ E PRÓSPERO 2027';</script>
   </header>
 
   <!-- DESTAQUE -->
@@ -706,7 +721,7 @@ section.oc.block{margin-top:47px!important}
 </style>
 <canvas id="fx-neve" aria-hidden="true"></canvas>
 <script>(function(){
-if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+if(document.documentElement.classList.contains('anonovo')||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
 var c=document.getElementById('fx-neve'),x=c.getContext('2d'),W,H,d=devicePixelRatio||1,F=[];
 function rs(){W=innerWidth;H=innerHeight;c.width=W*d;c.height=H*d;x.setTransform(d,0,0,d,0,0)}
 rs();addEventListener('resize',rs);
@@ -719,5 +734,59 @@ if(s>R*.4&&s<R*.75){[1,-1].forEach(function(q){var b=an+q*.7;x.beginPath();x.arc
 var t0=performance.now();
 function loop(t){var dt=Math.min(.05,(t-t0)/1000);t0=t;T=t/1000;x.clearRect(0,0,W,H);x.globalAlpha=.6;
 F.forEach(function(f,i){f.y+=f.v*dt;f.s+=dt;f.x+=Math.sin(f.s)*12*dt;f.a+=dt*.3;if(f.y-f.r>H)F[i]=novo(-20);floco(f)});
-requestAnimationFrame(loop)}requestAnimationFrame(loop)})();</script></body>
+requestAnimationFrame(loop)}requestAnimationFrame(loop)})();</script><canvas id="fx-fogos" aria-hidden="true"></canvas>
+<script>/* Ano Novo: fogos em halftone */(function(){
+if(!document.documentElement.classList.contains('anonovo'))return;
+var parado=matchMedia('(prefers-reduced-motion: reduce)').matches,d=Math.min(2,devicePixelRatio||1),TAU=6.2832;
+/* fogos */
+var c=document.getElementById('fx-fogos'),x=c.getContext('2d'),G=5,W,H,cols,rows,I,M,ativos=[],paineis=[];
+/* luminancia: ate .22 longe dos textos, caindo aos poucos ate .065 em cima deles, para continuarem legiveis */
+function lum(h,l){var a=.95*Math.min(l,1-l);function f(n){var k=(n+h/30)%12,v=l-a*Math.max(-1,Math.min(k-3,9-k,1));return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)}return .2126*f(0)+.7152*f(8)+.0722*f(4)}
+var NV=[.028,.036,.045,.054,.065,.085,.11,.14,.18,.22],textos=[],COR=[];for(i=0;i<48;i++){COR[i]=[];for(var k=0;k<10;k++){var hu=(268+i*112/47)%360,li=.6;while(lum(hu,li)>NV[k])li-=.005;COR[i][k]='hsl('+hu.toFixed(0)+',95%,'+(li*100).toFixed(1)+'%)'}}
+var jan=[].map.call(document.querySelectorAll('.feature,.precos-box'),function(e){var k=document.createElement('canvas');k.className='fogos-jan';k.setAttribute('aria-hidden','true');var s=e.querySelector('canvas');e.insertBefore(k,s?s.nextSibling:e.firstChild);return{k:k,x:k.getContext('2d')}});
+function medir(){var sy=scrollY;textos=[].map.call(document.querySelectorAll('.kicker,h1,.tagline,h2,.feature-desc,.escolha,.info,.desc-sec,.precos-desc,footer>*'),function(e){var g=document.createRange();g.selectNodeContents(e);var r=g.getBoundingClientRect();return[r.left,r.top+sy,r.right,r.bottom+sy]});
+paineis=[].map.call(document.querySelectorAll('.btn,.precos'),function(e){var r=e.getBoundingClientRect();return[r.left,r.top+sy,r.right,r.bottom+sy]});
+jan.forEach(function(j){var w=Math.round(j.k.clientWidth*d),h=Math.round(j.k.clientHeight*d);if(j.k.width!=w||j.k.height!=h){j.k.width=w;j.k.height=h}})}
+function rs(){d=Math.min(2,devicePixelRatio||1);W=c.clientWidth;H=c.clientHeight;c.width=W*d;c.height=H*d;x.setTransform(d,0,0,d,0,0);
+cols=Math.ceil(W/G)+1;rows=Math.ceil(H/G)+1;I=new Float32Array(cols*rows);M=new Uint8Array(cols*rows);ativos=[];
+medir();if(parado)foto()}
+function ponto(px,py,v,u){var gx=px/G,gy=py/G,a=Math.floor(gx),b=Math.floor(gy);gx-=a;gy-=b;
+for(var j=0;j<2;j++)for(var i=0;i<2;i++){var X=a+i,Y=b+j;if(X<0||Y<0||X>=cols||Y>=rows)continue;
+var w=v*(i?gx:1-gx)*(j?gy:1-gy);if(w<.03)continue;var n=Y*cols+X;if(!I[n])ativos.push(n);if(w>=I[n]*.6)M[n]=u;I[n]+=w}}
+function onda(v){v=v%2;if(v<0)v+=2;return Math.round((v>1?2-v:v)*47)}
+function novo(t){var b=null,m=-1;for(var i=0;i<14;i++){var px=W*(.1+.8*Math.random()),py=H*(.06+.8*Math.random()),Y=py+scrollY,
+s=Math.random();paineis.forEach(function(r){if(px>r[0]&&px<r[2]&&Y>r[1]-15&&Y<r[3]+15)s-=2});F.forEach(function(o){if(Math.hypot(o.x-px,o.y-py)<150)s-=1});
+if(s>m||!b){m=s;b=[px,py]}}
+var tipo=Math.floor(Math.random()*3),n=tipo==1?20:28,R=Math.min(190,Math.max(105,W*.36))*(.85+.35*Math.random())*.75,raios=[];
+for(i=0;i<n;i++)raios.push([i/n*TAU+Math.random()*.12,tipo==2?(i%2?1:.58):.82+.18*Math.random()]);
+return{x:b[0],y:b[1],t:t,R:R,raios:raios,u:Math.random()*2,tipo:tipo,sub:.75,dx:(Math.random()-.5)*50}}
+function fogo(o,t){var e=t-o.t,i,s;
+if(e<o.sub){for(s=0;s<16;s++){var p=(e-s*.014)/o.sub;if(p<0)break;var z=1-(1-p)*(1-p),y0=Math.min(H+10,o.y+300);
+ponto(o.x+o.dx*(1-z),y0+(o.y-y0)*z,2.2*(1-s/16),onda(o.u+.9+s*.03))}return}
+e-=o.sub;var vida=2.3,ap=e<1.1?1:Math.max(0,1-(e-1.1)/(vida-1.1)),passos=o.tipo==1?22:15;
+if(e<.35)for(i=0;i<26;i++){var a0=i*2.4,r0=Math.sqrt(i)*3.2*(1-e/.35);ponto(o.x+Math.cos(a0)*r0,o.y+Math.sin(a0)*r0,2.2,onda(o.u+.8))}
+for(i=0;i<o.raios.length;i++){var A=o.raios[i],ca=Math.cos(A[0]),sa=Math.sin(A[0]);
+for(s=0;s<passos;s++){var q=e-s*.045;if(q<0)break;var r=o.R*A[1]*(1-Math.exp(-2.6*q)),v=ap*(1-s/passos)*2.6;
+if(e>1.2)v*=.65+.35*Math.sin(t*14+i*2.1+s);
+ponto(o.x+ca*r,o.y+sa*r+16*q*q,v,onda(o.u+r/o.R*.9+t*.55+Math.sin(A[0]*2)*.25))}}}
+var B={};
+function pinta(){var sy=scrollY,ts=textos.filter(function(r){return r[3]>sy-34&&r[1]<sy+H+34});
+for(var k=0;k<ativos.length;k++){var n=ativos[k],v=Math.min(1,I[n]);I[n]=0;if(v<.05)continue;
+var px=n%cols*G,py=Math.floor(n/cols)*G+sy,q=400;for(var j=0;j<ts.length;j++){var r=ts[j],ax=Math.max(r[0]-px,0,px-r[2]),ay=Math.max(r[1]-py,0,py-r[3]);q=Math.min(q,ax*ax+ay*ay)}
+var alvo=(.065+.1551*q/400)*(.4+.6*v),nv=0;while(nv<9&&NV[nv+1]<=alvo)nv++;var ch=(M[n]>>2)*10+nv,b=B[ch]||(B[ch]=[]);b.push(n%cols*G,Math.floor(n/cols)*G,.6+1.9*Math.sqrt(v))}
+ativos.length=0;for(ch in B){b=B[ch];if(!b.length)continue;x.fillStyle=COR[Math.floor(ch/10)*4+2][ch%10];x.beginPath();
+for(k=0;k<b.length;k+=3){x.moveTo(b[k]+b[k+2],b[k+1]);x.arc(b[k],b[k+1],b[k+2],0,TAU)}x.fill();b.length=0}
+jan.forEach(function(j){j.x.clearRect(0,0,j.k.width,j.k.height);var r=j.k.getBoundingClientRect();if(r.bottom>0&&r.top<H)j.x.drawImage(c,-Math.round(r.left*d),-Math.round(r.top*d))})}
+function limpa(){x.clearRect(0,0,W,H)}
+var F=[],prox=0,med=0;
+function foto(){limpa();F=[];for(var i=0;i<3;i++)F.push(novo(-1.65));F.forEach(function(o){fogo(o,0)});pinta()}
+rs();addEventListener('resize',rs);addEventListener('load',function(){medir();if(parado)foto()});
+if(parado)return;
+var ult=0;
+requestAnimationFrame(function loop(ms){requestAnimationFrame(loop);if(ms-ult<21)return;ult=ms;var t=ms/1000;
+if(t>med){med=t+1;medir()}
+F=F.filter(function(o){return t-o.t<o.sub+2.3});
+if(t>prox&&F.length<(W>800?8:5)){F.push(novo(t));prox=t+((W>800?.35:.6)+Math.random()*.4)/.85}
+limpa();F.forEach(function(o){fogo(o,t)});pinta()});
+})();</script></body>
 </html>
